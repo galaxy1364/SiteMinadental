@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./ui-foundation.css";
 import { siteConfig } from "./site-config";
 
 export const metadata: Metadata = {
