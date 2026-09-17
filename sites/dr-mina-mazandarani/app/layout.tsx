@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./ui-foundation.css";
 import { siteConfig } from "./site-config";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   authors: [{ name: "دندانپزشکی دکتر مینا مازندرانی" }],
   creator: "دندانپزشکی دکتر مینا مازندرانی",
   category: "health",
+  referrer: "strict-origin-when-cross-origin",
   alternates: {
     canonical: "/",
     languages: { "fa-IR": "/" },
@@ -48,6 +50,11 @@ export const metadata: Metadata = {
     shortcut: "/mina-logo.jpeg",
     apple: [{ url: "/mina-logo.jpeg", type: "image/jpeg", sizes: "1024x1024" }],
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "مینا",
+  },
   openGraph: {
     type: "website",
     locale: "fa_IR",
@@ -65,9 +72,6 @@ export const metadata: Metadata = {
   other: {
     "codex-preview": "development",
     "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "مینا",
   },
 };
 
