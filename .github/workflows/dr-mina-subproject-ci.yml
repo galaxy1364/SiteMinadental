@@ -1,0 +1,74 @@
+name: Dr Mina Subproject CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sites/dr-mina-mazandarani/**'
+      - '.github/workflows/dr-mina-subproject-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'sites/dr-mina-mazandarani/**'
+      - '.github/workflows/dr-mina-subproject-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dr-mina-subproject-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Build, lint and contract tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sites/dr-mina-mazandarani
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+
+      - name: Verify Node runtime contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          node --input-type=module <<'NODE'
+          const [major, minor] = process.versions.node.split('.').map(Number);
+          if (major < 22 || (major === 22 && minor < 13)) {
+            throw new Error(`Node >=22.13.0 required, runner has ${process.version}`);
+          }
+          NODE
+
+      - name: Capture lockfile integrity before install
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum package.json package-lock.json | tee /tmp/dr-mina-lock-before.sha256
+
+      - name: Locked dependency install
+        run: npm run install:ci
+
+      - name: Verify manifests unchanged by install
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum package.json package-lock.json > /tmp/dr-mina-lock-after.sha256
+          diff -u /tmp/dr-mina-lock-before.sha256 /tmp/dr-mina-lock-after.sha256
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Verified build
+        run: npm run build
+
+      - name: Contract and rendered runtime tests
+        run: node --test tests/site-contract.test.mjs tests/rendered-html.test.mjs
+
+      - name: Diff hygiene
+        working-directory: .
+        run: git diff --check
