@@ -13,12 +13,11 @@
   "theme_color": "#0a6c66",
   "categories": ["medical", "health", "business"],
   "icons": [
-    {
-      "src": "/mina-logo.jpeg",
-      "sizes": "1024x1024",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
     {
@@ -26,14 +25,14 @@
       "short_name": "نوبت",
       "description": "باز کردن راه‌های دریافت نوبت",
       "url": "/#home",
-      "icons": [{ "src": "/mina-logo.jpeg", "sizes": "1024x1024", "type": "image/jpeg" }]
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "موقعیت مطب",
       "short_name": "مسیریابی",
       "description": "باز کردن موقعیت مطب",
       "url": "/#location",
-      "icons": [{ "src": "/mina-logo.jpeg", "sizes": "1024x1024", "type": "image/jpeg" }]
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

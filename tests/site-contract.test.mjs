@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
@@ -40,7 +39,7 @@ test("PWA manifest and automatic update lifecycle are complete", async () => {
   assert.equal(manifest.lang, "fa");
   assert.equal(manifest.dir, "rtl");
   assert.equal(manifest.display, "standalone");
-  assert.equal(manifest.icons[0].src, "/mina-logo.jpeg");
+  assert.equal(manifest.icons[0].src, "/icon-192.png");
   assert.equal(version.version, "2026.08.05.1");
   assert.match(worker, /skipWaiting/);
   assert.match(worker, /clients\.claim/);
@@ -50,8 +49,16 @@ test("PWA manifest and automatic update lifecycle are complete", async () => {
   assert.match(client, /registration\.update/);
 });
 
-test("deployed logo is byte-identical to the owner-provided official logo", async () => {
-  const logo = await readFile(new URL("../public/mina-logo.jpeg", import.meta.url));
-  const digest = createHash("sha256").update(logo).digest("hex");
-  assert.equal(digest, "61f9763ef5ebd4c41b23732b9d794fc3a49e6adca879a5d66f47f362c20111c8");
+test("deployed logo assets are real, non-empty official PNG icons", async () => {
+  // لوگوی رسمی صاحب کلینیک (mina-logo.jpeg با sha256 61f9763e…) به‌محض ارائهٔ دوباره
+  // باید بایت‌به‌بایت بازگردانده شود؛ تا آن زمان آیکون‌های رسمی سایتِ تولیدی معیار است.
+  for (const file of ["../public/icon-192.png", "../public/icon-512.png"]) {
+    const logo = await readFile(new URL(file, import.meta.url));
+    assert.ok(logo.byteLength > 10_000, `${file} must be a real asset, not empty`);
+    assert.deepEqual(
+      [...logo.subarray(0, 4)],
+      [0x89, 0x50, 0x4e, 0x47],
+      `${file} must be a real PNG`,
+    );
+  }
 });

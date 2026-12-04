@@ -27,9 +27,13 @@ export const metadata: Metadata = {
     email: false,
   },
   icons: {
-    icon: [{ url: "/mina-logo.jpeg", type: "image/jpeg", sizes: "1024x1024" }],
-    shortcut: "/mina-logo.jpeg",
-    apple: [{ url: "/mina-logo.jpeg", type: "image/jpeg", sizes: "1024x1024" }],
+    icon: [
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon-192.png",
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
   },
   openGraph: {
     type: "website",
@@ -37,13 +41,13 @@ export const metadata: Metadata = {
     siteName: "دندانپزشکی دکتر مینا مازندرانی",
     title: "دندانپزشکی دکتر مینا مازندرانی | منطقه ۲۲ تهران",
     description: "تماس مستقیم، درخواست نوبت و مسیریابی تا دندانپزشکی تخصصی صدف.",
-    images: [{ url: "/mina-logo.jpeg", width: 1024, height: 1024, alt: "لوگوی رسمی دندانپزشکی دکتر مینا مازندرانی" }],
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "لوگوی رسمی دندانپزشکی دکتر مینا مازندرانی" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "دندانپزشکی دکتر مینا مازندرانی",
     description: "دندانپزشکی در منطقه ۲۲ تهران",
-    images: ["/mina-logo.jpeg"],
+    images: ["/icon-512.png"],
   },
   other: {
     "codex-preview": "development",

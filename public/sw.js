@@ -9,7 +9,8 @@ const APP_SHELL = [
   "/offline.html",
   "/manifest.webmanifest",
   "/version.json",
-  "/mina-logo.jpeg"
+  "/icon-192.png",
+  "/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

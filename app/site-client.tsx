@@ -319,7 +319,7 @@ export function SiteClient({ phone, whatsappBase, directionsUrl }: SiteClientPro
           aria-label={assistantOpen ? "بستن راهنمای مینا" : "باز کردن راهنمای مینا"}
           onClick={() => setAssistantOpen((current) => !current)}
         >
-          <img src="/mina-logo.jpeg" alt="" width={70} height={70} />
+          <img src="/icon-512.png" alt="" width={70} height={70} />
           <span className="assistant-mood" aria-hidden="true">{isIdle ? "…" : "✓"}</span>
         </button>
         {!assistantOpen && <span className="assistant-hint">{isIdle ? "هنوز اینجام" : "کمکتان کنم؟"}</span>}
@@ -333,7 +333,7 @@ export function SiteClient({ phone, whatsappBase, directionsUrl }: SiteClientPro
             <button className="install-close" type="button" onClick={closeInstall} aria-label="بستن پنجره نصب">×</button>
             <div className="install-art">
               <span className="install-glow" aria-hidden="true" />
-              <img src="/mina-logo.jpeg" alt="لوگوی برنامه مینا" width={154} height={154} />
+              <img src="/icon-512.png" alt="لوگوی برنامه مینا" width={154} height={154} />
               <span className="install-mini-badge">MINA</span>
             </div>
             <div className="install-content">

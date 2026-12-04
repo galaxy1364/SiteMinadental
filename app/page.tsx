@@ -68,7 +68,7 @@ export default function Home() {
     "@type": "Dentist",
     name: "دندانپزشکی دکتر مینا مازندرانی",
     alternateName: "دندانپزشکی تخصصی صدف",
-    image: "/mina-logo.jpeg",
+    image: "/icon-512.png",
     telephone: phoneInternational,
     address: {
       "@type": "PostalAddress",
@@ -91,7 +91,7 @@ export default function Home() {
           <a className="brand" href="#home" aria-label="صفحه اصلی دکتر مینا مازندرانی">
             <span className="brand-mark">
               <img
-                src="/mina-logo.jpeg"
+                src="/icon-512.png"
                 alt="لوگوی دندانپزشکی دکتر مینا مازندرانی"
                 width={52}
                 height={52}
@@ -174,7 +174,7 @@ export default function Home() {
                 <span className="logo-ring logo-ring-two" aria-hidden="true" />
                 <div className="logo-card">
                   <img
-                    src="/mina-logo.jpeg"
+                    src="/icon-512.png"
                     alt="لوگوی رسمی دندان دکتر مینا مازندرانی"
                     width={1024}
                     height={1024}
@@ -260,7 +260,7 @@ export default function Home() {
         <section className="section app-section" id="app">
           <div className="container app-panel">
             <div className="app-logo-wrap" aria-hidden="true">
-              <img src="/mina-logo.jpeg" alt="" width={180} height={180} />
+              <img src="/icon-512.png" alt="" width={180} height={180} />
               <span className="app-badge">PWA</span>
             </div>
             <div className="app-copy">
@@ -353,7 +353,7 @@ export default function Home() {
       <footer className="site-footer">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <img src="/mina-logo.jpeg" alt="" width={46} height={46} />
+            <img src="/icon-512.png" alt="" width={46} height={46} />
             <span>
               <strong>دندانپزشکی دکتر مینا مازندرانی</strong>
               <small>دندانپزشکی تخصصی صدف · تهران، منطقه ۲۲</small>
