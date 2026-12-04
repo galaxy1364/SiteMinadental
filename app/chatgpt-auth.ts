@@ -16,7 +16,17 @@ const SIGN_IN_PATH = "/signin-with-chatgpt";
 const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
 
+/**
+ * هویت هدر-محور فقط وقتی قابل اعتماد است که میزبان، هدرهای oai-* را خودش تزریق
+ * و هر هدر خارجی را پاک کرده باشد. پیش‌فرض fail-closed است: تا وقتی اپراتور
+ * صریحاً CHATGPT_IDENTITY_TRUSTED=1 را ست نکرده، هیچ هدری به‌عنوان هویت پذیرفته
+ * نمی‌شود تا کسی نتواند با هدر جعلی، `requireChatGPTUser` را دور بزند.
+ */
+const TRUST_HOST_IDENTITY = process.env.CHATGPT_IDENTITY_TRUSTED === "1";
+
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
+  if (!TRUST_HOST_IDENTITY) return null;
+
   const requestHeaders = await headers();
   const email = requestHeaders.get(USER_EMAIL_HEADER);
   if (!email) return null;
@@ -41,6 +51,8 @@ export async function requireChatGPTUser(
   const user = await getChatGPTUser();
   if (user) return user;
 
+  // توجه: مسیر SIGN_IN_PATH باید واقعاً به‌صورت route تعریف شده باشد وگرنه
+  // کاربر به 404 هدایت می‌شود؛ تا ساخته‌شدن آن، صفحات نباید به این تابع وابسته باشند.
   redirect(chatGPTSignInPath(returnTo));
 }
 
